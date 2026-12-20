@@ -1,0 +1,11 @@
+node_modules/
+.tmp/
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+.env
+.env.*
+plugin-auth.json
+dtmaas-usage-cache.json
+package-lock.json
