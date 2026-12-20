@@ -37,7 +37,7 @@ const CONSOLE_BASE = "https://maas.antdigital.com"
 const KEYS_URL = `${CONSOLE_BASE}/console/api-key`
 const PUBLIC_CATALOG_URL = `${CONSOLE_BASE}/api/v1/model-service/public/page-list`
 const SDK = "@ai-sdk/openai-compatible"
-const UA = "magpie-dtmaas-auth/0.1.0"
+const UA = "magpie-dtmaas-auth/0.1.1"
 const TIMEOUT_MS = 20_000
 const USAGE_CACHE_TTL_MS = 60_000
 const MAX_MODEL_PAGES = 20
@@ -293,7 +293,11 @@ function isChatModel(id, catalogEntry) {
       ) {
         return false
       }
-      if (compat.openai_chat_completions === false) return false
+      // Newly released chat models sometimes have every flag left false in the
+      // public catalog. Only reject when another protocol is explicitly enabled;
+      // otherwise fall through to modality type / model-series checks.
+      const anyProtocolEnabled = Object.values(compat).some((v) => v === true)
+      if (compat.openai_chat_completions === false && anyProtocolEnabled) return false
     }
     const type = String(catalogEntry.type || "").toUpperCase()
     if (["VIDEO_GENERATE", "IMAGE_GENERATE", "AUDIO_GENERATE"].includes(type)) return false

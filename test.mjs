@@ -61,6 +61,36 @@ test("listUpstreamModels propagates 401 with signIn=expired without silent fallb
 
 test("isChatModel filters non-chat modalities using catalog and name fallback", () => {
   assert.equal(_internal.isChatModel("deepseek-v4.1-flash-1214", { type: "TEXT_GENERATE" }), true)
+  assert.equal(
+    _internal.isChatModel("deepseek-v4.1-flash-1214", {
+      type: "TEXT_GENERATE",
+      modelProtocolCompatibility: {
+        "System One": false,
+        google_gemini: false,
+        anthropic_message: false,
+        openai_responses: false,
+        openai_chat_completions: false,
+      },
+    }),
+    true,
+  )
+  assert.equal(
+    _internal.isChatModel("minimax-m4", {
+      type: "TEXT_GENERATE",
+      modelProtocolCompatibility: { openai_chat_completions: false },
+    }),
+    true,
+  )
+  assert.equal(
+    _internal.isChatModel("some-anthropic-only-model", {
+      type: "TEXT_GENERATE",
+      modelProtocolCompatibility: {
+        anthropic_message: true,
+        openai_chat_completions: false,
+      },
+    }),
+    false,
+  )
   assert.equal(_internal.isChatModel("magi-2", { type: "VIDEO_GENERATE" }), false)
   assert.equal(_internal.isChatModel("lingdt-decision-fast-1.0", { modelProtocolCompatibility: { "System One": true, openai_chat_completions: false } }), false)
   assert.equal(_internal.isChatModel("lingsante-medguard-4b", null), false)

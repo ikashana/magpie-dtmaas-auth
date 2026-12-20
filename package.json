@@ -1,6 +1,6 @@
 {
   "name": "magpie-dtmaas-auth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Magpie provider plugin for Ant Digital DTMaaS (maas.antdigital.com): API key chat, smart model catalog with free tags, Ling SSE [DONE] fix, and cached Credits balance.",
   "type": "module",
   "main": "./index.mjs",
